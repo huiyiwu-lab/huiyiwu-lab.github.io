@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Heart Simulation · Dr Huiyi Wu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: lab-notebook page. Tissue canvas left, tip-epicycle reconstruction right, explanation below. */
+:root{
+  --bg:#f5f6fa; --surface:#ffffff; --ink:#151827; --ink-soft:#5a5f75; --rule:#dfe2ec;
+  --accent:#b0237a; --blue:#2949a8; --faint:#b9bfd3; --chip:#eceef5;
+  --sim-rest:#141726; --sim-mid:#2f56b8; --sim-hot:#ffd27a; --scar:#8a8fa6;
+  --f-display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f111a; --surface:#161927; --ink:#e8eaf4; --ink-soft:#a0a6be; --rule:#272b3d;
+  --accent:#ff70c3; --blue:#8fa9ff; --faint:#3a3f57; --chip:#1f2334;
+  --sim-rest:#0a0b12; --sim-mid:#3c6fd0; --sim-hot:#ffd27a; --scar:#6a6f86; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f111a; --surface:#161927; --ink:#e8eaf4; --ink-soft:#a0a6be; --rule:#272b3d;
+  --accent:#ff70c3; --blue:#8fa9ff; --faint:#3a3f57; --chip:#1f2334;
+  --sim-rest:#0a0b12; --sim-mid:#3c6fd0; --sim-hot:#ffd27a; --scar:#6a6f86; color-scheme:dark}
+:root{padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:1.0625rem; line-height:1.6; padding-inline:16px; padding-block:0 48px}
+.wrap{max-width:1120px; margin-inline:auto; display:flex; flex-direction:column; gap:56px}
+h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0; letter-spacing:-0.015em}
+p{margin:0}
+a{color:var(--accent); text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue); outline-offset:3px}
+.label{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+.mast{display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; padding-block:20px; border-bottom:1px solid var(--rule)}
+.mast a.home{font-family:var(--f-display); font-weight:700; color:var(--ink); text-decoration:none}
+.mast a.back{font-family:var(--f-mono); font-size:.74rem; letter-spacing:.08em; text-transform:uppercase; text-decoration:none}
+.intro{display:flex; flex-direction:column; gap:14px; max-width:760px}
+.intro h1{font-size:clamp(2.2rem,4.8vw,3.6rem); line-height:1; font-weight:800}
+.intro p{color:var(--ink-soft); font-size:1.12rem}
+.bench{display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:18px}
+.panel{background:var(--surface); border:1px solid var(--rule); border-radius:8px; padding:14px; display:flex; flex-direction:column; gap:12px; min-width:0}
+.panel-head{display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap}
+canvas#sim{width:100%; aspect-ratio:5/3; max-width:100%; display:block; border-radius:4px; cursor:crosshair; background:var(--sim-rest); touch-action:none}
+canvas#tip{width:100%; aspect-ratio:1/1; max-width:100%; display:block}
+canvas#spec{width:100%; height:90px; display:block}
+.readout{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+.readout div{display:flex; flex-direction:column; gap:2px; padding:8px 10px; border:1px solid var(--rule); border-radius:4px; min-width:0}
+.readout b{font-family:var(--f-mono); font-size:1rem; font-variant-numeric:tabular-nums}
+.controls{display:flex; gap:8px; flex-wrap:wrap}
+button{font-family:var(--f-mono); font-size:.74rem; padding:7px 11px; border-radius:4px; border:1px solid var(--rule); background:var(--bg); color:var(--ink); cursor:pointer}
+button:hover{border-color:var(--accent)}
+button[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+.hint{font-size:.9rem; color:var(--ink-soft)}
+.notes{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px}
+.notes article{display:flex; flex-direction:column; gap:10px; border-top:2px solid var(--accent); padding-top:14px; min-width:0}
+.notes h3{font-size:1.15rem}
+.notes p{font-size:.96rem}
+.eq{font-family:var(--f-mono); font-size:.8rem; color:var(--blue); background:color-mix(in srgb,var(--blue) 8%,transparent); padding:7px 9px; border-radius:3px; overflow-x:auto; white-space:nowrap}
+footer{border-top:1px solid var(--rule); padding-top:18px; font-family:var(--f-mono); font-size:.74rem; color:var(--ink-soft); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
+@media (max-width: 860px){ .bench,.notes{grid-template-columns:minmax(0,1fr)} }
+@media (max-width: 460px){ .readout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .readout div:last-child{grid-column:1/-1} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <a class="home" href="./">Dr Huiyi Wu</a>
+    <a class="back" href="./">← Back to the main page</a>
+  </header>
+
+  <section class="intro">
+    <span class="label">Heart simulation · Aliev–Panfilov tissue model</span>
+    <h1>A rotor, and the circles its tip rides on</h1>
+    <p>Left: 2D atrial tissue running a re-entrant spiral wave. Right: the rotor tip's path, decomposed into its largest Fourier phasors and redrawn as epicycles. Both update live.</p>
+  </section>
+
+  <section class="bench">
+    <figure class="panel" style="margin:0" aria-label="Tissue simulation">
+      <div class="panel-head"><span class="label">Tissue · 200 × 120 cells</span><span class="label" id="status">running</span></div>
+      <canvas id="sim" width="500" height="300"></canvas>
+      <div class="readout">
+        <div><span class="label">Net charge</span><b id="charge">−1</b></div>
+        <div><span class="label">Rotor period</span><b id="period">— ms</b></div>
+        <div><span class="label">Simulated</span><b id="time">0.0 s</b></div>
+      </div>
+      <div class="controls">
+        <button id="mStim" aria-pressed="true">Stimulate</button>
+        <button id="mAbl" aria-pressed="false">Ablate</button>
+        <button id="trail" aria-pressed="true">Tip trail</button>
+        <button id="pause">Pause</button>
+        <button id="reset">Reset</button>
+      </div>
+      <figcaption class="hint">Click or drag on the tissue. Stimulate to break wavefronts into new rotors. Ablate to draw scar and watch rotors anchor or terminate. White rings mark phase singularities with winding ±1.</figcaption>
+    </figure>
+
+    <figure class="panel" style="margin:0" aria-label="Tip trajectory epicycles">
+      <div class="panel-head"><span class="label">Tip path · top 6 phasors</span><span class="label" id="fit">collecting…</span></div>
+      <canvas id="tip" width="400" height="400"></canvas>
+      <span class="label">Spectrum of tip motion |cₙ|</span>
+      <canvas id="spec" width="400" height="90"></canvas>
+      <figcaption class="hint">Pink: the measured tip path (zoomed). Blue: chained phasors from a 256-sample DFT of the path. A main peak with side-bands means two incommensurate frequencies, so the tip moves on a torus.</figcaption>
+    </figure>
+  </section>
+
+  <section class="notes">
+    <article>
+      <span class="label">Model</span>
+      <h3>Aliev–Panfilov equations</h3>
+      <div class="eq">∂u/∂t = D∇²u − ku(u−a)(u−1) − uv</div>
+      <div class="eq">∂v/∂t = ε(u,v)(−v − ku(u−a−1))</div>
+      <p>u is the normalised transmembrane voltage, v the recovery variable. k = 8, a = 0.12, explicit Euler with Δt = 0.05 and no-flux boundaries. One time unit is about 12.9 ms.</p>
+    </article>
+    <article>
+      <span class="label">Topology</span>
+      <h3>Finding the tip</h3>
+      <div class="eq">θ = atan2(v − v*, u − u*), &nbsp; Σ Δθ = ±2π</div>
+      <p>Phase is summed around every 2×2 plaquette. A net winding of ±2π marks a singularity; Newton's method on the bilinear field ψ = (u − u*) + i(v − v*) locates its zero to sub-cell precision.</p>
+    </article>
+    <article>
+      <span class="label">Clinical context</span>
+      <h3>Why rotors matter</h3>
+      <p>In persistent atrial fibrillation, re-entrant rotors and focal drivers are candidate ablation targets. Locating them from multi-electrode recordings in real time is the problem my industry work on AF mapping addresses.</p>
+      <a href="./#work" style="font-family:var(--f-mono); font-size:.8rem">See the experience →</a>
+    </article>
+  </section>
+
+  <footer><span>Dr Huiyi Wu</span><span>Simulation runs in your browser</span></footer>
+</div>
+
+<script>
+(function(){
+  const W=200,H=120,N=W*H;
+  const k=8,a=0.12,e0=0.002,m1=0.2,m2=0.3,D=1,dt=0.05,TU=12.9,US=0.4,VS=0.6;
+  let u,v,un,vn,mask,t,lastUp,period,paused=false,mode='stim',showTrail=true,path=[],lastTip=null;
+  const PX=W/2,PY=H-12;
+  function step(){
+    for(let y=0;y<H;y++){const yu=y>0?y-1:1,yd=y<H-1?y+1:H-2;
+      for(let x=0;x<W;x++){const i=y*W+x;
+        if(!mask[i]){un[i]=0;vn[i]=0;continue;}
+        const xl=x>0?x-1:1,xr=x<W-1?x+1:W-2,U=u[i],V=v[i];
+        const n1=y*W+xl,n2=y*W+xr,n3=yu*W+x,n4=yd*W+x;
+        const lap=(mask[n1]?u[n1]:U)+(mask[n2]?u[n2]:U)+(mask[n3]?u[n3]:U)+(mask[n4]?u[n4]:U)-4*U;
+        const eps=e0+m1*V/(U+m2);
+        un[i]=U+dt*(D*lap-k*U*(U-a)*(U-1)-U*V);
+        vn[i]=V+dt*eps*(-V-k*U*(U-a-1));
+      }}
+    let s=u;u=un;un=s;s=v;v=vn;vn=s;
+    const pi=PY*W+PX;if(un[pi]<0.5&&u[pi]>=0.5){const now=t*dt*TU;if(lastUp!==null)period=now-lastUp;lastUp=now;}
+    t++;
+  }
+  function reset(){
+    u=new Float32Array(N);v=new Float32Array(N);un=new Float32Array(N);vn=new Float32Array(N);mask=new Uint8Array(N).fill(1);
+    t=0;lastUp=null;period=null;path=[];lastTip=null;
+    for(let y=0;y<H;y++)for(let x=0;x<4;x++)u[y*W+x]=1;
+    for(let s=1;s<=3000;s++){step();if(s===1100)for(let y=H/2;y<H;y++)for(let x=0;x<W/2;x++)u[y*W+x]=1;}
+  }
+  const wr=x=>{while(x>Math.PI)x-=2*Math.PI;while(x<-Math.PI)x+=2*Math.PI;return x};
+  function singularities(){
+    const th=new Float32Array(N);for(let i=0;i<N;i++)th[i]=Math.atan2(v[i]-VS,u[i]-US);
+    const out=[];
+    for(let y=2;y<H-3;y++)for(let x=2;x<W-3;x++){const i=y*W+x;
+      if(!mask[i]||!mask[i+1]||!mask[i+W]||!mask[i+W+1])continue;
+      const s=wr(th[i+1]-th[i])+wr(th[i+1+W]-th[i+1])+wr(th[i+W]-th[i+1+W])+wr(th[i]-th[i+W]);
+      if(Math.abs(s)>Math.PI){
+        const P=j=>[u[j]-US,v[j]-VS],a0=P(i),a1=P(i+1),a2=P(i+W),a3=P(i+W+1);let S=.5,T=.5;
+        for(let it=0;it<8;it++){
+          const f=c=>a0[c]*(1-S)*(1-T)+a1[c]*S*(1-T)+a2[c]*(1-S)*T+a3[c]*S*T;
+          const fs=c=>-a0[c]*(1-T)+a1[c]*(1-T)-a2[c]*T+a3[c]*T, ft=c=>-a0[c]*(1-S)-a1[c]*S+a2[c]*(1-S)+a3[c]*S;
+          const F0=f(0),F1=f(1),J0=fs(0),J1=ft(0),J2=fs(1),J3=ft(1),det=J0*J3-J1*J2;if(Math.abs(det)<1e-9)break;
+          S=Math.min(1,Math.max(0,S-(J3*F0-J1*F1)/det));T=Math.min(1,Math.max(0,T-(-J2*F0+J0*F1)/det));}
+        out.push([x+S,y+T,Math.sign(s)]);}}
+    return out;
+  }
+  // colours
+  let C={};
+  function hex(c){c=c.trim();if(c.length===4)c='#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3];return[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]}
+  function readC(){const cs=getComputedStyle(document.documentElement);const g=n=>cs.getPropertyValue('--'+n).trim();
+    C={rest:hex(g('sim-rest')),mid:hex(g('sim-mid')),hot:hex(g('sim-hot')),scar:hex(g('scar')),accent:g('accent'),blue:g('blue'),faint:g('faint'),soft:g('ink-soft'),rule:g('rule')}}
+  readC();
+  try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readC)}catch(e){}
+  new MutationObserver(readC).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  const lerp=(A,B,s)=>[A[0]+(B[0]-A[0])*s,A[1]+(B[1]-A[1])*s,A[2]+(B[2]-A[2])*s];
+  const cv=document.getElementById('sim'),ctx=cv.getContext('2d');
+  const off=document.createElement('canvas');off.width=W;off.height=H;const octx=off.getContext('2d'),img=octx.createImageData(W,H);
+  const tc=document.getElementById('tip'),tctx=tc.getContext('2d'),sc=document.getElementById('spec'),sctx=sc.getContext('2d');
+  function fitCanvas(c){const dpr=Math.min(2,window.devicePixelRatio||1),w=Math.round(c.clientWidth*dpr),h=Math.round(c.clientHeight*dpr);if(c.width!==w||c.height!==h){c.width=w;c.height=h}return dpr}
+
+  function drawSim(ps){
+    const d=img.data;
+    for(let i=0;i<N;i++){let c;
+      if(!mask[i])c=C.scar;else{const U=Math.min(1,Math.max(0,u[i])),R=Math.min(1,v[i]/2);
+        c=U>0.15?lerp(C.mid,C.hot,Math.min(1,(U-0.15)/0.7)):lerp(C.rest,C.mid,Math.min(1,R*0.8+U*2));}
+      const p=i*4;d[p]=c[0];d[p+1]=c[1];d[p+2]=c[2];d[p+3]=255;}
+    octx.putImageData(img,0,0);
+    const dpr=fitCanvas(cv);ctx.drawImage(off,0,0,cv.width,cv.height);
+    const sx=cv.width/W,sy=cv.height/H;
+    if(showTrail&&path.length>1){ctx.strokeStyle=C.accent;ctx.lineWidth=1.6*dpr;ctx.beginPath();
+      path.forEach((p,i)=>{const X=p[0]*sx,Y=p[1]*sy;i&&Math.hypot(p[0]-path[i-1][0],p[1]-path[i-1][1])<4?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.stroke();}
+    ctx.lineWidth=2*dpr;ctx.font=`${11*dpr}px "JetBrains Mono", monospace`;
+    let q=0;for(const [x,y,s] of ps){q+=s;ctx.strokeStyle='#fff';ctx.beginPath();ctx.arc(x*sx,y*sy,7*dpr,0,7);ctx.stroke();ctx.fillStyle='#fff';ctx.fillText(s>0?'+1':'−1',x*sx+10*dpr,y*sy-8*dpr);}
+    document.getElementById('charge').textContent=ps.length?((q>0?'+':q<0?'−':'')+Math.abs(q)+(ps.length>1?` · ${ps.length} tips`:'')):'0 · no rotor';
+    document.getElementById('period').textContent=period?Math.round(period)+' ms':'— ms';
+    document.getElementById('time').textContent=(t*dt*TU/1000).toFixed(1)+' s';
+  }
+
+  // Fourier fit of tip path
+  const NF=256;let coeffs=null,phaseT=0,center=[0,0],scaleR=1;
+  function fit(){
+    if(path.length<NF){document.getElementById('fit').textContent=`collecting ${path.length}/${NF}`;coeffs=null;return}
+    const seg=path.slice(-NF);let mx=0,my=0;seg.forEach(p=>{mx+=p[0];my+=p[1]});mx/=NF;my/=NF;
+    const all=[];
+    for(let f=-NF/2;f<NF/2;f++){let re=0,im=0;for(let j=0;j<NF;j++){const ang=-2*Math.PI*f*j/NF,X=seg[j][0]-mx,Y=seg[j][1]-my,c=Math.cos(ang),s=Math.sin(ang);re+=X*c-Y*s;im+=X*s+Y*c;}
+      all.push({f,re:re/NF,im:im/NF,m:Math.hypot(re,im)/NF});}
+    all.sort((A,B)=>B.m-A.m);coeffs=all.slice(0,6);
+    center=[mx,my];let ext=0;seg.forEach(p=>ext=Math.max(ext,Math.hypot(p[0]-mx,p[1]-my)));scaleR=ext||1;
+    const tot=all.reduce((s,c)=>s+c.m*c.m,0),top=coeffs.reduce((s,c)=>s+c.m*c.m,0);
+    document.getElementById('fit').textContent=`top 6 = ${(100*top/tot).toFixed(1)}% energy`;
+    drawSpec(all);
+  }
+  function drawSpec(all){
+    const dpr=fitCanvas(sc),Wc=sc.width,Hc=sc.height;sctx.clearRect(0,0,Wc,Hc);
+    const byF=new Map(all.map(c=>[c.f,c.m]));const R=40,mxm=Math.max(...all.map(c=>c.m))||1;
+    const bw=Wc/(2*R+1);
+    sctx.strokeStyle=C.rule;sctx.lineWidth=1*dpr;sctx.beginPath();sctx.moveTo(0,Hc-14*dpr);sctx.lineTo(Wc,Hc-14*dpr);sctx.stroke();
+    const topF=new Set(coeffs.map(c=>c.f));
+    for(let f=-R;f<=R;f++){const m=byF.get(f)||0,h=(Hc-22*dpr)*m/mxm;sctx.fillStyle=topF.has(f)?C.accent:C.faint;sctx.fillRect((f+R)*bw+bw*0.15,Hc-14*dpr-h,bw*0.7,h);}
+    sctx.fillStyle=C.soft;sctx.font=`${10*dpr}px "JetBrains Mono", monospace`;
+    sctx.fillText('−40',2*dpr,Hc-2*dpr);sctx.fillText('0',Wc/2-3*dpr,Hc-2*dpr);sctx.fillText('+40',Wc-26*dpr,Hc-2*dpr);
+  }
+  function drawTip(){
+    const dpr=fitCanvas(tc),S=tc.width;tctx.clearRect(0,0,S,S);
+    const z=S*0.4/scaleR,cx=S/2,cy=S/2;
+    if(path.length>1){const seg=path.slice(-NF*2);tctx.strokeStyle=C.accent;tctx.globalAlpha=.75;tctx.lineWidth=1.4*dpr;tctx.beginPath();
+      seg.forEach((p,i)=>{const X=cx+(p[0]-center[0])*z,Y=cy+(p[1]-center[1])*z;i&&Math.hypot(p[0]-seg[i-1][0],p[1]-seg[i-1][1])<4?tctx.lineTo(X,Y):tctx.moveTo(X,Y)});tctx.stroke();tctx.globalAlpha=1;}
+    if(!coeffs){tctx.fillStyle=C.soft;tctx.font=`${12*dpr}px "JetBrains Mono", monospace`;tctx.fillText('waiting for a stable rotor…',16*dpr,24*dpr);return}
+    let x=cx,y=cy;
+    for(const c of coeffs){const ang=2*Math.PI*c.f*phaseT/NF,re=c.re*Math.cos(ang)-c.im*Math.sin(ang),im=c.re*Math.sin(ang)+c.im*Math.cos(ang),R=c.m*z;
+      tctx.strokeStyle=C.faint;tctx.lineWidth=1*dpr;tctx.beginPath();tctx.arc(x,y,R,0,7);tctx.stroke();
+      const nx=x+re*z,ny=y+im*z;tctx.strokeStyle=C.blue;tctx.lineWidth=1.6*dpr;tctx.beginPath();tctx.moveTo(x,y);tctx.lineTo(nx,ny);tctx.stroke();x=nx;y=ny;}
+    tctx.fillStyle=C.accent;tctx.beginPath();tctx.arc(x,y,3.5*dpr,0,7);tctx.fill();
+    tctx.fillStyle=C.soft;tctx.font=`${11*dpr}px "JetBrains Mono", monospace`;
+    tctx.fillText('n = '+coeffs.map(c=>(c.f>0?'+':'')+c.f).join(', '),12*dpr,S-12*dpr);
+  }
+
+  let frameN=0;
+  function tick(){
+    if(!paused){for(let s=0;s<14;s++)step();}
+    const ps=singularities();
+    if(!paused&&ps.length){let best=ps[0];if(lastTip){let bd=1e9;for(const p of ps){const d=Math.hypot(p[0]-lastTip[0],p[1]-lastTip[1]);if(d<bd){bd=d;best=p}}if(bd>6)path=[];}
+      lastTip=best;path.push([best[0],best[1]]);if(path.length>NF*2)path.shift();}
+    if(!ps.length&&!paused){path=[];lastTip=null;}
+    drawSim(ps);
+    if(frameN%30===0)fit();
+    if(!paused)phaseT=(phaseT+1)%NF;
+    drawTip();frameN++;
+  }
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function loop(){tick();if(!paused||!reduce)requestAnimationFrame(loop)}
+  reset();
+  // pre-collect a tip path so the page opens with epicycles
+  for(let f=0;f<NF;f++){for(let s=0;s<14;s++)step();const ps=singularities();if(ps.length){const p=ps[0];path.push([p[0],p[1]]);lastTip=p;}}
+  fit();
+  if(reduce){paused=true;setStatus();tick();}else requestAnimationFrame(loop);
+
+  function setStatus(){document.getElementById('status').textContent=paused?'paused':'running';document.getElementById('pause').textContent=paused?'Resume':'Pause';}
+  function apply(ev){const r=cv.getBoundingClientRect(),x=Math.floor((ev.clientX-r.left)/r.width*W),y=Math.floor((ev.clientY-r.top)/r.height*H),R=mode==='stim'?4:2;
+    for(let dy=-R;dy<=R;dy++)for(let dx=-R;dx<=R;dx++){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=W||Y>=H||dx*dx+dy*dy>R*R)continue;const i=Y*W+X;
+      if(mode==='stim'){if(mask[i])u[i]=1}else{mask[i]=0;u[i]=0;v[i]=0}}
+    if(paused)tick();}
+  let down=false;
+  cv.addEventListener('pointerdown',e=>{down=true;try{cv.setPointerCapture(e.pointerId)}catch(_){};apply(e)});
+  cv.addEventListener('pointermove',e=>{if(down)apply(e)});
+  cv.addEventListener('pointerup',()=>down=false);
+  const bS=document.getElementById('mStim'),bA=document.getElementById('mAbl'),bT=document.getElementById('trail');
+  bS.onclick=()=>{mode='stim';bS.setAttribute('aria-pressed','true');bA.setAttribute('aria-pressed','false')};
+  bA.onclick=()=>{mode='abl';bA.setAttribute('aria-pressed','true');bS.setAttribute('aria-pressed','false')};
+  bT.onclick=()=>{showTrail=!showTrail;bT.setAttribute('aria-pressed',String(showTrail));if(paused)tick()};
+  document.getElementById('pause').onclick=()=>{const was=paused;paused=!paused;setStatus();if(was&&reduce)requestAnimationFrame(loop)};
+  document.getElementById('reset').onclick=()=>{reset();fit();if(paused)tick()};
+})();
+</script>
+</body>
+</html>
