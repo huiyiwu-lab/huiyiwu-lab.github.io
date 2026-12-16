@@ -15,8 +15,7 @@
   --blue:#2F5597; --accent:#B3541E; --s1:#2F5597; --s2:#B3541E;
   --band:#12263A; --band-text:#E8EDF3; --band-soft:#A7B6C6; --band-link:#BCD1F4; --band-rule:#2B4159;
   --f-display:"Barlow Semi Condensed","Bahnschrift","DIN Alternate","Arial Narrow","Liberation Sans Narrow",system-ui,sans-serif;
-  --f-body:"Source Sans 3","Source Sans Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-}
+  --f-body:"Source Sans 3","Source Sans Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --strip-paper:#FFF7F2; --grid-minor:#F5DFD7; --grid-major:#E9BEB0}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth; scroll-padding-top:76px; -webkit-text-size-adjust:100%}
 body{margin:0; background:var(--paper); color:var(--text); font:400 1.125rem/1.55 var(--f-body); -webkit-font-smoothing:antialiased}
@@ -48,7 +47,7 @@ a:hover{text-decoration-thickness:.13em}
 .actions{display:flex; flex-wrap:wrap; gap:12px 22px; align-items:center; margin-top:28px}
 .btn{display:inline-block; background:var(--ink); color:#fff; text-decoration:none; font:600 1.05rem/1 var(--f-body); padding:14px 20px; border-radius:8px}
 .btn:hover{background:#0B1B2B}
-/* opening figure: one idea in four settings */
+/* opening figure: one idea in five settings */
 .nb{white-space:nowrap}
 .thread{margin:64px 0 0}
 .thread-lead{font:600 clamp(1.45rem, 1.2rem + 1.1vw, 1.9rem)/1.2 var(--f-display); color:var(--ink); max-width:27em; text-wrap:balance}
@@ -71,6 +70,31 @@ a:hover{text-decoration-thickness:.13em}
 .far dl{margin:10px 0 0; display:grid; grid-template-columns:minmax(0,1fr)}
 .far dt{padding-top:12px; border-top:1px solid var(--rule); font-weight:600; color:var(--blue)}
 .far dd{margin:2px 0 14px}
+
+/* research figures: a framed drawing beside the text, three results in a row, a small bar chart, the paper-to-digital strip */
+.plate{margin:0}
+.plate canvas{display:block; width:100%; height:270px; border:1px solid var(--rule); border-radius:10px; background:var(--surface)}
+.plate figcaption{margin-top:10px; font-size:1rem; color:var(--ink-soft); max-width:34rem}
+.study-grid .result{margin-top:20px; padding-top:14px; border-top:1px solid var(--rule); max-width:38rem}
+.facts{display:grid; grid-template-columns:minmax(0,1fr); gap:20px 40px; margin-top:28px}
+.facts .result{padding-top:14px; border-top:1px solid var(--rule)}
+.bars{border:1px solid var(--rule); border-radius:10px; background:var(--surface); padding:18px 18px 14px}
+.bars-h{font:600 1.05rem/1.3 var(--f-body); color:var(--ink); margin-bottom:8px}
+.bar-row{display:grid; grid-template-columns:minmax(0,1fr) 3.6rem; grid-template-areas:"l v" "t t"; gap:3px 10px; padding:7px 0}
+.bar-row.sep{margin-top:8px; padding-top:14px; border-top:1px solid var(--rule)}
+.bar-l{grid-area:l; font-size:1rem; color:var(--text)}
+.bar-v{grid-area:v; text-align:right; font-weight:600; color:var(--ink); font-variant-numeric:tabular-nums}
+.bar-t{grid-area:t; display:block; height:12px; border-left:1.5px solid var(--ink)}
+.bar-t i{display:block; height:100%; background:var(--blue); border-radius:0 4px 4px 0}
+.bars-axis{position:relative; height:1.4em; margin-top:6px; font-size:.92rem; color:var(--ink-soft)}
+.bars-axis span{position:absolute; top:0; white-space:nowrap}
+.bars-axis span:nth-child(1){left:0} .bars-axis span:nth-child(2){left:50%; transform:translateX(-50%)} .bars-axis span:nth-child(3){right:0}
+.ctrl-set{display:grid; grid-template-columns:minmax(0,1fr); gap:12px}
+.strip{margin:26px 0 0; position:relative}
+.strip canvas{display:block; width:100%; height:190px; border:1px solid var(--rule); border-radius:10px; background:var(--surface)}
+.strip-tags{position:absolute; top:12px; left:14px; right:14px; display:flex; justify-content:space-between; pointer-events:none; font-size:.9rem; color:var(--ink-soft)}
+.strip-tags span{background:rgba(255,255,255,.88); padding:2px 8px; border-radius:4px}
+.strip figcaption{margin-top:12px; font-size:1rem; color:var(--ink-soft); max-width:44rem}
 
 /* two problems, and what was done about each */
 .probs{display:grid; grid-template-columns:minmax(0,1fr); gap:44px 64px; margin-top:36px}
@@ -111,7 +135,7 @@ a:hover{text-decoration-thickness:.13em}
 .presets button:hover,.ctrl button:hover{border-color:var(--ink)}
 .presets button[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:#fff}
 #epi{display:block; width:100%; height:200px; margin-top:14px}
-#torus,#gyro,#embed,#spins,#carry{display:block; width:100%; height:420px; margin-top:14px}
+#torus,#gyro,#embed,#spins,#carry,#egm{display:block; width:100%; height:420px; margin-top:14px}
 .arrange{display:flex; flex-wrap:wrap; align-items:center; gap:10px 20px; margin-top:12px}
 .swap{display:grid; flex:1 1 18rem; margin:0}
 .swap span{grid-area:1/1}
@@ -192,6 +216,9 @@ a:hover{text-decoration-thickness:.13em}
 .foot{margin-top:56px; padding-top:20px; border-top:1px solid var(--band-rule); color:var(--band-soft); font-size:.98rem}
 
 @media (min-width:560px){
+  .bar-row{grid-template-columns:11.5rem minmax(0,1fr) 3.6rem; grid-template-areas:"l t v"; align-items:center}
+  .bars-axis{margin-left:calc(11.5rem + 10px); margin-right:calc(3.6rem + 10px)}
+  .plate canvas{height:300px}
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tiles canvas{height:132px}
 }
@@ -206,6 +233,9 @@ a:hover{text-decoration-thickness:.13em}
   .wrap{padding:0 40px}
   .top nav{margin-right:0; padding-right:0; -webkit-mask-image:none; mask-image:none}
   .hero{padding:96px 0 80px}
+  .strip canvas{height:230px}
+  .ctrl-set{grid-template-columns:auto 150px minmax(12.5em,auto); gap:8px 12px; align-items:center}
+  .ctrl-set .ctrl{display:contents}
   .sec{padding:88px 0}
   .demo{padding:22px 24px 20px}
   #epi{height:340px}
@@ -217,6 +247,8 @@ a:hover{text-decoration-thickness:.13em}
   /* the two columns share their rows, so the two lists start on one line */
   .probs{grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:auto auto auto; grid-auto-flow:column; gap:0 64px}
   .probs > div{display:contents}
+  .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
   .object{grid-template-columns:340px minmax(0,1fr); grid-template-rows:auto 1fr; grid-template-areas:"pic head" "pic text"}
   .object h3{grid-area:head} .object figure{grid-area:pic} .object .text{grid-area:text}
   .skills > div{grid-template-columns:260px minmax(0,1fr)}
@@ -224,7 +256,11 @@ a:hover{text-decoration-thickness:.13em}
 }
 @media (min-width:1000px){
   .path{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .tiles{grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px}
+}
+@media (min-width:1120px){
+  .tiles{grid-template-columns:repeat(5,minmax(0,1fr)); gap:24px 20px}
+  .tile-h{font-size:1.4rem}
+  .tile-t{font-size:1rem}
 }
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
 </style>
@@ -256,28 +292,34 @@ a:hover{text-decoration-thickness:.13em}
     </div>
     <p class="actions"><a class="btn" href="#contact">Get in touch</a><a href="#work">See the work</a></p>
     <figure class="thread">
-      <p class="thread-lead">A symmetry can be shown to a network, solved for, built into it, or learned. My work has done each in turn.</p>
+      <p class="thread-lead">A symmetry can be shown to a network, read from the data, solved&nbsp;for, built into the network, or learned. My work has done all five.</p>
       <ol class="tiles">
         <li>
-          <canvas id="th1" role="img" aria-label="Animation: three copies of one voice signal begin at different moments and slide in time, while lines from all three lead to a single point that does not move."></canvas>
-          <p class="tile-when">PhD, 2016–2021</p>
+          <canvas id="th1" role="img" aria-label="Animation: three copies of one signal begin at different moments and slide in time, while lines from all three lead to a single point that does not move."></canvas>
+          <p class="tile-when">PhD, 2016–21</p>
           <p class="tile-h">Show it</p>
-          <p class="tile-t">Whether a voice is healthy does not depend on when the recording starts. <span class="nb">R-Net</span>, the network of my thesis, was trained on recordings in which the voice begins at different moments.</p>
+          <p class="tile-t">A voice, an ECG or an electrogram means the same whenever the recording starts. <span class="nb">R-Net</span>, the network of my thesis, was shown this by example: it trained on voice recordings that begin at different moments.</p>
         </li>
         <li>
-          <canvas id="th2" role="img" aria-label="Animation: a solid outline is turned and shifted until it lies exactly on a dashed outline of the same shape."></canvas>
+          <canvas id="th2" role="img" aria-label="Animation: three channels of one recording each show the same sharp deflection at a slightly different moment. As the delays between the channels change, a line through the three deflections tilts and an arrow beside them turns, showing which way the wave is travelling."></canvas>
+          <p class="tile-when">Imperial and TauRhythm, 2021–</p>
+          <p class="tile-h">Read it</p>
+          <p class="tile-t">Inside a fibrillating heart, one wave reaches each electrode at a different moment. Here the shift is the signal: the delays, correlation and causal order between channels show where the wave comes from, and my mapping algorithms read them in real time.</p>
+        </li>
+        <li>
+          <canvas id="th3" role="img" aria-label="Animation: a solid outline is turned and shifted until it lies exactly on a dashed outline of the same shape."></canvas>
           <p class="tile-when">Canon Medical, 2019</p>
           <p class="tile-h">Solve for it</p>
           <p class="tile-t">Aligning a 3D scan with a 2D image means finding how one is turned and shifted against the other. I trained a network to find that directly, in place of an iterative search.</p>
         </li>
         <li>
-          <canvas id="th3" role="img" aria-label="Animation that shows two pictures by turns. First, two mirrored rings of measurement points: a pair of markers moves round them in mirror image and stops where one side differs from the other. Then three slices across the long axis of a heart, cut by a plane through that axis: the lines where they meet turn as the plane turns."></canvas>
-          <p class="tile-when">Independent research, 2021–2025</p>
+          <canvas id="th4" role="img" aria-label="Animation that shows two pictures by turns. First, two mirrored rings of measurement points: a pair of markers moves round them in mirror image and stops where one side differs from the other. Then three slices across the long axis of a heart, cut by a plane through that axis: the lines where they meet turn as the plane turns."></canvas>
+          <p class="tile-when">Independent research, 2021–25</p>
           <p class="tile-h">Build it in</p>
           <p class="tile-t">The body’s two sides nearly mirror each other, and two MRI views of one heart are related by exact geometry. Both went into the network itself: shared weights for left and right, a fixed transform between the views.</p>
         </li>
         <li>
-          <canvas id="th4" role="img" aria-label="Animation: a signal that shifts, an outline that turns and a mirrored pair of rings all lead to one disc, which turns as they change."></canvas>
+          <canvas id="th5" role="img" aria-label="Animation: a signal that shifts, an outline that turns and a mirrored pair of rings all lead to one disc, which turns as they change."></canvas>
           <p class="tile-when">Now</p>
           <p class="tile-h">Learn it</p>
           <p class="tile-t">Can any kind of data be embedded so that changing the input only turns the embedding? That is the question of my current research. <a href="#modelling">The ideas behind it</a> are set out below in six steps.</p>
@@ -296,9 +338,10 @@ a:hover{text-decoration-thickness:.13em}
         <h3>Small data</h3>
         <p class="why">A clinical study has hundreds or thousands of patients. A deep network can memorise that many instead of learning from them, which is overfitting.</p>
         <ul class="answers">
-          <li><b>Show the network more of the distribution</b>In my PhD I tried three ways to train deep networks on small data: pre-training without labels, transfer learning and data augmentation. Augmentation did the most. <span class="nb">R-Net</span> reached 89.3% test accuracy on the hardest voice database, 15 to 20 points above the benchmark models.</li>
+          <li><b>Get more digital data</b>Decades of ECGs exist only on paper, where no network can learn from them. With colleagues at Imperial I built a fully automated tool that turns a scanned paper ECG into digital signals, so that an archive becomes training data. Where real data cannot be had, it can be simulated: at Canon Medical a registration network learned from synthetic projections, and cut the error by 32% against conventional methods.</li>
+          <li><b>Show the network more of the distribution</b>Data augmentation makes new training examples out of the ones that exist, so the network sees more of the distribution its data comes from. In my PhD I compared it with pre-training without labels and with transfer learning, and augmentation did the most: <span class="nb">R-Net</span> reached 89.3% test accuracy on the hardest voice database, 15 to 20 points above the benchmark models.</li>
           <li><b>Build in what is already known</b>A network that has a symmetry by construction needs no examples of it. A model built on comparing left with right reached a Matthews correlation of 0.74 in breast cancer detection, against 0.58 for the previous best network. In cardiac MRI, the exact geometry between two views of the heart went into the network as a transform with nothing to train.</li>
-          <li><b>Make more data</b>Decades of ECGs exist only on paper, so I built the tool that turns them into digital signals. At Canon Medical a registration network learned from synthetic projections, and cut the error by 32% against conventional methods.</li>
+          <li><b>Learn the symmetry itself</b>This is the direction I am exploring now, within geometric deep learning: an embedding that is equivariant, so that a change of the input, such as a shift or a rotation, changes the embedding in a known way. If every kind of data can be embedded like that, as one geometric structure, a model no longer has to learn each symmetry from examples.</li>
         </ul>
       </div>
       <div>
@@ -307,6 +350,7 @@ a:hover{text-decoration-thickness:.13em}
         <ul class="answers">
           <li><b>Learn without labels, then test against outcomes</b>In a study of 1.8 million patients that I co-authored, patients were grouped by a network’s own features, with no outcome data. The groups then differed in their risk of death.</li>
           <li><b>Compare within the patient</b>The breast model compares each region with its mirror image in the same person, so every patient is her own reference.</li>
+          <li><b>Ask what drives what</b>When nobody can label the mechanism, the recordings can still be asked which region leads. Granger causality and an information-theoretic measure estimate which recording sites drive which during fibrillation, from the signals alone.</li>
           <li><b>Where no reference exists, build one</b>For atrial fibrillation mapping that meant ground truth labelled by clinical experts, every test split by patient, simulated tissue in which the truth is known, and in the end a first-in-human study.</li>
         </ul>
       </div>
@@ -424,12 +468,60 @@ a:hover{text-decoration-thickness:.13em}
 <section class="sec" id="research">
   <div class="wrap">
     <h2>Research</h2>
-    <p class="sec-intro">Two threads beyond the products: models that use the shape of their data, and what a network finds in a routine test when nobody tells it what to look for.</p>
+    <p class="sec-intro">The thread from the top of this page, in the research itself: the symmetry of the data. Translation shown to a network, translation read between the channels of a recording, then reflection and geometry built into a network. Taking the symmetry of data as the starting point for a model is the idea of geometric deep learning, my main research interest. Two further studies follow, on labels and on data.</p>
 
     <article class="study">
-      <h3>Deep learning that uses symmetry and geometry</h3>
+      <div class="study-grid">
+        <div>
+          <h3>Translation, shown to a network</h3>
+          <p class="status">PhD, University of Strathclyde, 2016–2021. <span class="nb">R-Net</span>, the last model of my thesis.</p>
+          <p class="desc"><span class="nb">R-Net</span> reads a voice as a picture: a time–frequency image of the recording, a spectrogram or a wavelet scalogram, with time running across it. Whether the voice is healthy does not depend on where in the picture it begins. So the training data was widened by translation and related augmentation: images of the same kind of voice that begin at different moments. The network then sees more of the distribution its data comes from, and it overfits far less.</p>
+          <p class="result"><span class="fig">89.3%</span><span class="fig-l">test accuracy on the Saarbrücken Voice Database, 15 to 20 points above the benchmark models</span></p>
+        </div>
+        <figure class="plate">
+          <canvas id="rnet" role="img" aria-label="Animation: three time–frequency images of a voice. In each the voice begins at a different moment, and the three onsets slide along the time axis. All three lead into one box labelled R-Net and on to a single point that does not move."></canvas>
+          <figcaption>A schematic of the training images. The onset slides along the time axis. The answer must not move.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="study">
+      <h3>Translation, read between channels</h3>
+      <p class="status">Imperial College London and TauRhythm, since 2021. Circulation: Arrhythmia and Electrophysiology, 2026; Journal of the Royal Society Interface, 2023.</p>
+      <p class="desc">The centre of my work since the PhD. A catheter inside the heart records one wave on many electrodes, and translation in time now cuts both ways. Shift the whole recording and nothing changes. Shift one channel against another and everything changes: those delays are the direction and the speed of the wave.</p>
+      <figure class="demo">
+        <div class="demo-head">
+          <span class="demo-title">One wave, sixteen electrodes</span>
+          <div class="ctrl-set">
+            <div class="ctrl">
+              <label for="egmDir">Direction of the wave</label>
+              <input type="range" id="egmDir" min="0" max="359" step="1" value="35">
+              <output id="egmDirOut" for="egmDir">read from the delays: 35°</output>
+            </div>
+            <div class="ctrl">
+              <label for="egmShift">Start of the recording</label>
+              <input type="range" id="egmShift" min="-8" max="8" step="1" value="0">
+              <output id="egmShiftOut" for="egmShift">as recorded</output>
+            </div>
+          </div>
+        </div>
+        <canvas id="egm" role="img" aria-label="Animation: a wavefront crosses a four by four grid of electrodes on the wall of the heart, and each electrode lights up as the wave reaches it. Beside the grid, sixteen recorded channels each show one sharp deflection at the moment the wave arrived. A dial shows the direction and the speed of the wave, worked out from those sixteen moments alone."></canvas>
+        <div class="formula">delay between two electrodes&nbsp;=&nbsp;their distance along the wave’s path&nbsp;÷&nbsp;speed</div>
+        <p class="gloss">In this model the electrodes are 3 mm apart and the wave travels at 0.5 m/s, so neighbours along its path fire 6 ms apart. Each delay is read to a tenth of a millisecond.</p>
+        <figcaption class="caption">Turn the wave and the pattern of delays turns with it, and so does the arrow read from them. Start the recording earlier or later and all sixteen channels move together: no delay changes, and the arrow stays where it was. The ringed electrode is the one the wave reached first.</figcaption>
+      </figure>
+      <p class="desc">That is equivariance, found in the data before any network is involved, and it is why delays can be read as a direction. Correlation between channels measures the same delays when the signals are too fractionated for single moments to be picked out, and causal order asks which channel helps to predict which. All three answer one question, where a wave comes from, and it is the question my mapping algorithms for atrial fibrillation answer while the procedure is under way.</p>
+      <div class="facts">
+        <p class="result"><span class="fig">94.4% and 97.1%</span><span class="fig-l">sensitivity and specificity for organised wavefronts during atrial fibrillation, mapped in real time in 18 patients</span></p>
+        <p class="result"><span class="fig">89.6% of waves</span><span class="fig-l">had their earliest activation, the place a wave comes from, identified correctly</span></p>
+        <p class="result"><span class="fig">2 of 5 patients</span><span class="fig-l">in ventricular fibrillation showed one region driving the rest, by a causality measure that assumes no linear model</span></p>
+      </div>
+    </article>
+
+    <article class="study">
+      <h3>Reflection and geometry, built into a network</h3>
       <p class="status">Independent research with Christoforos Galazis, 2021–2025.</p>
-      <p class="desc">Some things about the body are known before any data arrives: its two sides nearly mirror each other, and two scanner views are related by exact geometry. Data augmentation teaches a network such facts by example. These projects build them into the network instead, so that they need not be learned. Doing this in general is called geometric deep learning, and it is my main research interest.</p>
+      <p class="desc">Some things about the body are known before any data arrives: its two sides nearly mirror each other, and two scanner views are related by exact geometry. Augmentation teaches a network such facts by example. These two projects build them into the network instead, so that they need not be learned.</p>
       <div class="pair">
         <div>
           <svg class="pic" viewBox="0 0 160 96" role="img" aria-label="Diagram: two mirrored rings of measurement points, with one point compared against its mirror image.">
@@ -462,18 +554,34 @@ a:hover{text-decoration-thickness:.13em}
       <div class="study-grid">
         <div>
           <h3>What a neural network reads in an ECG</h3>
-          <p class="status">Co-author of a study led by Dr Arunashis Sau at Imperial College London. Circulation: Cardiovascular Quality and Outcomes, 2024.</p>
-          <p class="desc">A network trained to recognise six routine ECG diagnoses also learns thousands of features of its own. This study asked whether they mean anything. They do: patients grouped by those features alone, with no outcome data, turned out to differ in their later risk of death and heart disease.</p>
+          <p class="status">A study led by Dr Arunashis Sau at Imperial College London. Circulation: Cardiovascular Quality and Outcomes, 2024.</p>
+          <p class="desc">A network trained to recognise six routine ECG diagnoses also learns thousands of features of its own. This study asked whether they mean anything. They do: 1.8 million patients in six cohorts, grouped by 5,120 of those features and with no outcome data, turned out to differ in their later risk of death and heart disease.</p>
+          <p class="desc">The three groups were found by k-means on one cohort and applied unchanged to the other five. Four genetic loci were linked to the grouping, and Grad-CAM shows the network attending to the end of the QRS complex and the T wave.</p>
         </div>
-        <ol class="steps" aria-label="The study in six steps">
-          <li><span class="fig">1.8 million patients</span><span class="fig-l">in six cohorts from Brazil, the UK and the US</span></li>
-          <li><span class="fig">5,120 features per ECG</span><span class="fig-l">read from the last hidden layer of the network</span></li>
-          <li><span class="fig">3 patient groups</span><span class="fig-l">from k-means clustering, fitted on one cohort and applied unchanged to the other five</span></li>
-          <li><span class="fig">20% higher mortality</span><span class="fig-l">in one group than in another, after adjusting for age, sex, known cardiovascular disease and the six diagnoses</span></li>
-          <li><span class="fig">More disease later</span><span class="fig-l">in that group: atrial fibrillation, ventricular tachycardia, ischaemic heart disease and cardiomyopathy</span></li>
-          <li><span class="fig">4 genetic loci</span><span class="fig-l">linked to the grouping; Grad-CAM shows the network attending to the end of the QRS complex and the T wave</span></li>
-        </ol>
+        <figure class="plate">
+          <div class="bars" role="img" aria-label="Chart: how much more often four diseases and death followed in one group of patients than in another. Atrial fibrillation 2.89 times, cardiomyopathy 2.04, ventricular tachycardia 2.00, ischaemic heart disease 1.44, and death 1.20 after adjustment. A value of 1 would mean no difference.">
+            <p class="bars-h">What followed, in one group against another</p>
+            <div class="bar-row" title="Atrial fibrillation: odds ratio 2.89"><span class="bar-l">Atrial fibrillation</span><span class="bar-t"><i style="width:94.5%"></i></span><span class="bar-v">2.89×</span></div>
+            <div class="bar-row" title="Cardiomyopathy: odds ratio 2.04"><span class="bar-l">Cardiomyopathy</span><span class="bar-t"><i style="width:52%"></i></span><span class="bar-v">2.04×</span></div>
+            <div class="bar-row" title="Ventricular tachycardia: odds ratio 2.00"><span class="bar-l">Ventricular tachycardia</span><span class="bar-t"><i style="width:50%"></i></span><span class="bar-v">2.00×</span></div>
+            <div class="bar-row" title="Ischaemic heart disease: odds ratio 1.44"><span class="bar-l">Ischaemic heart disease</span><span class="bar-t"><i style="width:22%"></i></span><span class="bar-v">1.44×</span></div>
+            <div class="bar-row sep" title="Death from any cause: hazard ratio 1.20 after adjustment"><span class="bar-l">Death, after adjustment</span><span class="bar-t"><i style="width:10%"></i></span><span class="bar-v">1.20×</span></div>
+            <p class="bars-axis" aria-hidden="true"><span>1, no difference</span><span>2</span><span>3</span></p>
+          </div>
+          <figcaption>Disease: odds ratios for a later diagnosis, in the Boston cohort. Death: the hazard ratio after adjusting for age, sex, known cardiovascular disease and the six diagnoses.</figcaption>
+        </figure>
       </div>
+    </article>
+
+    <article class="study">
+      <h3>Paper ECGs turned into data</h3>
+      <p class="status">Imperial College London. Scientific Reports, 2022.</p>
+      <p class="desc">Deep learning on ECGs needs large numbers of digital recordings, and a great many hospital ECGs exist only on paper. This tool reads a scanned paper ECG and returns its twelve leads as digital signals with no manual step, so that an archive can become training data.</p>
+      <figure class="strip">
+        <canvas id="strip" role="img" aria-label="Animation: a heartbeat trace printed on pink ECG paper is swept by a line and turns into a digital signal drawn as sample points."></canvas>
+        <div class="strip-tags" aria-hidden="true"><span>Digital signal</span><span>Paper record</span></div>
+        <figcaption>A text-recognition network finds the lead names on the scan, and image morphology lifts each trace off the grid. Correlation with the true digital signal: 99.0% on 515 ECGs in the standard layout whose traces do not overlap, 90 to 97% across the leads with overlapping ones included, and 96% for ECGs printed, scanned and digitised again.</figcaption>
+      </figure>
     </article>
   </div>
 </section>
@@ -685,7 +793,6 @@ a:hover{text-decoration-thickness:.13em}
         <ul>
           <li><span class="sub">Email</span><span class="mailrow"><span id="mail">ypb15203@gmail.com</span><button class="copy" id="copy" type="button">Copy</button></span></li>
           <li><span class="sub">LinkedIn</span><a href="https://www.linkedin.com/in/huiyi-wu-2a5990b1" target="_blank" rel="noopener">linkedin.com/in/huiyi-wu-2a5990b1</a></li>
-          <li><span class="sub">GitHub</span><a href="https://github.com/huiyiwu-lab" target="_blank" rel="noopener">github.com/huiyiwu-lab</a></li>
           <li><span class="sub">Based in</span>London, UK</li>
         </ul>
       </div>
@@ -713,9 +820,9 @@ a:hover{text-decoration-thickness:.13em}
 </footer>
 
 <script>
-/* opening figure: one idea in four settings. Four small pictures are driven by one timer, so they change together. */
+/* opening figure: one idea in five settings. Five small pictures are driven by one timer, so they change together. */
 (function(){
-  const cvs=['th1','th2','th3','th4'].map(function(i){ return document.getElementById(i); });
+  const cvs=['th1','th2','th3','th4','th5'].map(function(i){ return document.getElementById(i); });
   if(cvs.some(function(c){ return !c||!c.getContext; })) return;
   const css=getComputedStyle(document.documentElement), v=function(n,d){ const x=css.getPropertyValue(n).trim(); return x||d; };
   const C={ink:v('--ink','#12263A'), soft:v('--ink-soft','#5A6775'), blue:v('--blue','#2F5597'), acc:v('--accent','#B3541E'), faint:v('--faint','#C7D0DA'), surf:v('--surface','#FFFFFF')};
@@ -757,7 +864,30 @@ a:hover{text-decoration-thickness:.13em}
     dot(g,xd,yd,6.5,C.blue);
   }
 
-  /* 2. solved for: an outline turned and shifted until it lies on its target */
+  /* 2. read: one wave seen by three electrodes at three moments. Here the delays between the channels are the answer:
+     as they change, the line through the three deflections tilts and the arrow that shows where the wave is going turns.
+     For electrodes in a row, the delay between neighbours grows as the sine of the angle at which the wave crosses them. */
+  function spike(g,x0,x1,y,A,xc,w){
+    g.beginPath();
+    for(let x=x0;x<=x1;x+=.5){ const q=(x-xc)/w, yy=y+A*1.65*q*Math.exp(-q*q/2); if(x===x0) g.moveTo(x,yy); else g.lineTo(x,yy); }
+    g.stroke();
+  }
+  function read(p,u){
+    const g=p.g, W=p.w, H=p.h, x0=14, x1=Math.round(W*.66), ys=[.24,.5,.76], span=x1-x0, A=Math.min(H*.1,13), xd=W*.87, yd=H/2;
+    const k=2*u-1, D=span*.2*k, xc=x0+span*.5, R=Math.min(17,H*.135,W*.088), th=Math.asin(.96*k), cx=Math.cos(th), sy=Math.sin(th);
+    g.lineJoin='round'; g.lineCap='round';
+    for(let i=0;i<3;i++){ const y=H*ys[i];
+      g.strokeStyle=C.faint; g.lineWidth=1.2; g.beginPath(); g.moveTo(x1+7,y); g.bezierCurveTo(x1+7+(xd-x1)*.45,y,xd-(xd-x1)*.5,yd,xd-R-5,yd); g.stroke();
+      g.strokeStyle=C.ink; g.lineWidth=1.7; spike(g,x0,x1,y,A,xc+(i-1)*D,Math.max(2.2,span*.024)); }
+    g.strokeStyle=C.acc; g.lineWidth=1.5; g.beginPath(); g.moveTo(xc-1.44*D,H*(ys[0]-.115)); g.lineTo(xc+1.44*D,H*(ys[2]+.115)); g.stroke();
+    for(let i=0;i<3;i++) dot(g,xc+(i-1)*D,H*ys[i],2.7,C.acc);
+    ring(g,xd,yd,R,C.faint,1.2);
+    const ax=xd-R*.72*cx, ay=yd-R*.72*sy, bx=xd+R*.72*cx, by=yd+R*.72*sy, hs=6.4;
+    g.strokeStyle=C.blue; g.fillStyle=C.blue; g.lineWidth=2.4; g.beginPath(); g.moveTo(ax,ay); g.lineTo(bx-cx*hs*.6,by-sy*hs*.6); g.stroke();
+    g.beginPath(); g.moveTo(bx,by); g.lineTo(bx-hs*Math.cos(th-.5),by-hs*Math.sin(th-.5)); g.lineTo(bx-hs*Math.cos(th+.5),by-hs*Math.sin(th+.5)); g.closePath(); g.fill();
+  }
+
+  /* 3. solved for: an outline turned and shifted until it lies on its target */
   function solved(p,u){
     const g=p.g, W=p.w, H=p.h, R=Math.min(W*.17,H*.27), cx=W*.54, cy=H*.53, m=1-u, rot=-.66*m, mx=cx-W*.2*m, my=cy-H*.07*m, nose=R*edge(0);
     g.lineJoin='round'; g.lineCap='round';
@@ -769,7 +899,7 @@ a:hover{text-decoration-thickness:.13em}
     dot(g,cx,cy,2.6,C.blue); dot(g,mx,my,3,C.ink);
   }
 
-  /* 3. built in: each point of one side is compared with its mirror image; one point on the right differs */
+  /* 4. built in: each point of one side is compared with its mirror image; one point on the right differs */
   const ODD=5;
   function pair(g,cx,cy,r,d,u,small){
     const q=r*.62, pr=2.6, a=u*ODD*TAU/8;
@@ -788,7 +918,7 @@ a:hover{text-decoration-thickness:.13em}
     pair(g,W/2,H/2,r,d,u,false);
   }
 
-  /* 3, second picture. built in: slices across the long axis of a heart and a plane through that axis. Where they meet is known exactly, and it turns as the plane turns */
+  /* 4, second picture. built in: slices across the long axis of a heart and a plane through that axis. Where they meet is known exactly, and it turns as the plane turns */
   function views(p,u){
     const g=p.g, W=p.w, H=p.h, cx=W/2, R=Math.min(W*.22,H*.42), SQ=.3, ys=[.27,.5,.73], rs=[1,.88,.64], f=-.55+1.8*u;
     const S=R*1.12, dx=S*Math.cos(f), dy=S*SQ*Math.sin(f), top=H*ys[0]-H*.11, bot=H*ys[2]+H*.1;
@@ -803,7 +933,7 @@ a:hover{text-decoration-thickness:.13em}
     for(let i=0;i<3;i++){ const y=H*ys[i], rx=R*rs[i]; g.beginPath(); g.moveTo(cx-rx*Math.cos(f),y-rx*SQ*Math.sin(f)); g.lineTo(cx+rx*Math.cos(f),y+rx*SQ*Math.sin(f)); g.stroke(); }
   }
 
-  /* 4. learned: three kinds of data, one disc that turns as they change */
+  /* 5. learned: three kinds of data, one disc that turns as they change */
   function learned(p,u){
     const g=p.g, W=p.w, H=p.h, s=Math.min(W*.1,H*.15), gx=W*.2, ys=[H*.2,H*.5,H*.8], R=Math.min(W*.17,H*.33), cx=W*.7, cy=H/2, th=-TAU/4+2.2*u;
     g.lineJoin='round'; g.lineCap='round';
@@ -821,15 +951,15 @@ a:hover{text-decoration-thickness:.13em}
     ring(g,cx,cy,R,C.ink,1.7); ring(g,cx,cy,R*.42,C.faint,1.2); dot(g,cx,cy,3.2,C.ink);
   }
 
-  const PIC=[shown,solved,built,learned], FADE=.45;
+  const PIC=[shown,read,solved,built,learned], FADE=.45;
   function size(){
     dpr=Math.min(2,window.devicePixelRatio||1);
     P.forEach(function(p){ const w=p.c.clientWidth, h=p.c.clientHeight; if(!w||!h) return; p.w=w; p.h=h; p.c.width=Math.round(w*dpr); p.c.height=Math.round(h*dpr); });
   }
-  /* the third picture shows the two things that were built in by turns: one run for the mirror, the next for the heart, with a short fade between */
+  /* the fourth picture shows the two things that were built in by turns: one run for the mirror, the next for the heart, with a short fade between */
   function draw(u,run,a){
     P.forEach(function(p,i){ if(!p.w) return; const g=p.g; g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,p.w,p.h);
-      if(i===2){ g.globalAlpha=a; (run%2?views:built)(p,u); g.globalAlpha=1; } else PIC[i](p,u); });
+      if(i===3){ g.globalAlpha=a; (run%2?views:built)(p,u); g.globalAlpha=1; } else PIC[i](p,u); });
   }
   function frame(ts){
     if(t0===null) t0=ts;
@@ -840,6 +970,207 @@ a:hover{text-decoration-thickness:.13em}
   if(reduce) draw(STILL,0,1); else requestAnimationFrame(frame);
   window.addEventListener('resize',function(){ size(); if(reduce) draw(STILL,0,1); });
   if('IntersectionObserver' in window){ new IntersectionObserver(function(en){ visible=en.some(function(e){ return e.isIntersecting; }); }).observe(cvs[0].closest('figure')||cvs[0]); }
+})();
+/* R-Net's augmentation: time-frequency images of one kind of voice, the onset sliding along the time axis, one network, one answer */
+(function(){
+  const cv=document.getElementById('rnet'); if(!cv||!cv.getContext) return;
+  const ctx=cv.getContext('2d'), cs=getComputedStyle(document.documentElement), v=(k,d)=>cs.getPropertyValue('--'+k).trim()||d;
+  const C={ink:v('ink','#12263A'), soft:v('ink-soft','#5A6775'), rule:v('rule','#DCE2E8'), faint:v('faint','#C7D0DA'), blue:v('blue','#2F5597'), accent:v('accent','#B3541E'), surf:v('surface','#FFFFFF')};
+  const FONT='"Source Sans 3", system-ui, sans-serif', TAU=2*Math.PI;
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const RISE=3.4, HOLD=1.5, FALL=3, REST=1.1, PERIOD=RISE+HOLD+FALL+REST, STILL=.72;
+  function ease(t){ return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2; }
+  function amount(s){ s%=PERIOD; if(s<RISE) return ease(s/RISE); s-=RISE; if(s<HOLD) return 1; s-=HOLD; if(s<FALL) return 1-ease(s/FALL); return 0; }
+
+  /* A drawing of a wavelet scalogram, not a computed one: time runs across, frequency upwards. Nothing before the voice begins at o;
+     after it, bands at the harmonics. The edge is sharp at high frequencies and smeared at low ones, as a wavelet transform makes it. */
+  const BANDS=[[.12,1,.075],[.3,.82,.058],[.46,.64,.05],[.6,.47,.045],[.72,.35,.04],[.83,.25,.036]];
+  function inten(x,y,o){
+    const w=.016+.13*(1-y)*(1-y), on=1/(1+Math.exp(-(x-o)/w)); let band=0;
+    for(let i=0;i<BANDS.length;i++){ const d=(y-BANDS[i][0])/BANDS[i][2]; band+=BANDS[i][1]*Math.exp(-d*d); }
+    return Math.min(1,on*band*(1+.15*Math.sin(40*(x-o)+7*y)));
+  }
+  function shade(t){
+    const a=t<.6?[255,255,255]:[47,85,151], b=t<.6?[47,85,151]:[18,38,58], k=t<.6?t/.6:(t-.6)/.4;
+    return 'rgb('+Math.round(a[0]+(b[0]-a[0])*k)+','+Math.round(a[1]+(b[1]-a[1])*k)+','+Math.round(a[2]+(b[2]-a[2])*k)+')';
+  }
+
+  let W=0, H=0, dpr=1, visible=true, t0=null, skip=false;
+  const FROM=[.22,.52,.36], TO=[.6,.2,.5];
+  function size(){ dpr=Math.min(2,window.devicePixelRatio||1); W=cv.clientWidth; H=cv.clientHeight; if(!W||!H) return; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); }
+  function label(t,x,y,al,col,wt,sz){ ctx.fillStyle=col||C.soft; ctx.font=(wt||'500')+' '+(sz||12.5)+'px '+FONT; ctx.textAlign=al||'left'; ctx.textBaseline='alphabetic'; ctx.fillText(t,x,y); }
+  function draw(u){
+    if(!W||!H) return;
+    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H); ctx.lineJoin='round'; ctx.lineCap='round';
+    const px0=30, px1=Math.round(W*.6), top=34, bottom=30, gap=16, ph=Math.floor((H-top-bottom-2*gap)/3), pw=px1-px0, cell=4, nx=Math.max(8,Math.round(pw/cell)), ny=Math.max(4,Math.round(ph/cell));
+    const bx=W*.7, bw=Math.min(84,W*.19), bh=44, by=H/2-bh/2+2, xd=Math.min(W-16,bx+bw+Math.max(26,W*.07)), yd=by+bh/2;
+    label('Training images of one kind of voice',px0,18);
+    for(let i=0;i<3;i++){ const y0=top+i*(ph+gap), o=FROM[i]+(TO[i]-FROM[i])*u;
+      for(let a=0;a<nx;a++){ const xa=px0+Math.round(a*pw/nx), xb=px0+Math.round((a+1)*pw/nx);
+        for(let b=0;b<ny;b++){ const ya=y0+Math.round(b*ph/ny), yb=y0+Math.round((b+1)*ph/ny), t=inten((a+.5)/nx,1-(b+.5)/ny,o); if(t>.02){ ctx.fillStyle=shade(t); ctx.fillRect(xa,ya,xb-xa,yb-ya); } } }
+      ctx.strokeStyle=C.rule; ctx.lineWidth=1; ctx.strokeRect(px0+.5,y0+.5,pw-1,ph-1);
+      const xo=px0+pw*o; ctx.strokeStyle=C.accent; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(xo,y0-7); ctx.lineTo(xo,y0+ph+4); ctx.stroke();
+      ctx.strokeStyle=C.faint; ctx.lineWidth=1.3; ctx.beginPath(); ctx.moveTo(px1+6,y0+ph/2); ctx.bezierCurveTo(px1+6+(bx-px1)*.5,y0+ph/2,bx-(bx-px1)*.5,yd,bx-5,yd); ctx.stroke(); }
+    label('time',px1-16,H-10,'right'); ctx.strokeStyle=C.soft; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(px1-12,H-14); ctx.lineTo(px1,H-14); ctx.moveTo(px1-4,H-17.5); ctx.lineTo(px1,H-14); ctx.lineTo(px1-4,H-10.5); ctx.stroke();
+    ctx.save(); ctx.translate(15,top+ph/2); ctx.rotate(-Math.PI/2); label('frequency',0,0,'center'); ctx.restore();
+    /* the network and its one answer */
+    ctx.fillStyle=C.surf; ctx.strokeStyle=C.ink; ctx.lineWidth=1.6; ctx.beginPath(); ctx.moveTo(bx+8,by); ctx.arcTo(bx+bw,by,bx+bw,by+bh,8); ctx.arcTo(bx+bw,by+bh,bx,by+bh,8); ctx.arcTo(bx,by+bh,bx,by,8); ctx.arcTo(bx,by,bx+bw,by,8); ctx.closePath(); ctx.fill(); ctx.stroke();
+    label('R-Net',bx+bw/2,by+bh/2+5,'center',C.ink,'600',14.5);
+    ctx.strokeStyle=C.faint; ctx.lineWidth=1.3; ctx.beginPath(); ctx.moveTo(bx+bw+5,yd); ctx.lineTo(xd-10,yd); ctx.stroke();
+    ctx.fillStyle=C.blue; ctx.beginPath(); ctx.arc(xd,yd,7,0,TAU); ctx.fill();
+    label('one answer',Math.min(xd,W-38),yd+bh/2+22,'center');
+  }
+  function frame(ts){
+    if(t0===null) t0=ts; skip=!skip;
+    if(visible&&!skip) draw(amount((ts-t0)/1000));
+    requestAnimationFrame(frame);
+  }
+  size(); draw(reduce?STILL:0);
+  if(!reduce) requestAnimationFrame(frame);
+  window.addEventListener('resize',function(){ size(); if(reduce) draw(STILL); });
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(en){ visible=en[0].isIntersecting; }).observe(cv); }
+})();
+/* one wave, sixteen electrodes: the delays between the channels are read back as the direction and the speed of the wave */
+(function(){
+  const cv=document.getElementById('egm'); if(!cv||!cv.getContext) return;
+  const ctx=cv.getContext('2d'), dirS=document.getElementById('egmDir'), dirO=document.getElementById('egmDirOut'), shS=document.getElementById('egmShift'), shO=document.getElementById('egmShiftOut');
+  const cs=getComputedStyle(document.documentElement), v=(k,d)=>cs.getPropertyValue('--'+k).trim()||d;
+  const C={ink:v('ink','#12263A'), soft:v('ink-soft','#5A6775'), rule:v('rule','#DCE2E8'), faint:v('faint','#C7D0DA'), blue:v('blue','#2F5597'), accent:v('accent','#B3541E'), surf:v('surface','#FFFFFF')};
+  const FONT='"Source Sans 3", system-ui, sans-serif', TAU=2*Math.PI, DEG=Math.PI/180;
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* The model. Sixteen electrodes on a square grid, PITCH millimetres apart, and a plane wave that crosses them at SPEED millimetres
+     per millisecond in the direction a (an angle counted from the x axis towards the y axis, y upwards). The wave reaches the point (x, y) at the time
+         t0 + (x cos a + y sin a) / SPEED
+     and each electrode's delay is read to a tenth of a millisecond, as from a recording sampled ten thousand times a second.
+     t0 is a whole number of milliseconds: the wave, seen in a recording that starts earlier or later. */
+  const PITCH=3, SPEED=.5;
+  function electrodes(){ const e=[]; for(let r=0;r<4;r++) for(let c=0;c<4;c++) e.push([(c-1.5)*PITCH,(1.5-r)*PITCH]); return e; }
+  function times(a,t0,exact){ return electrodes().map(function(p){ const d=(p[0]*Math.cos(a)+p[1]*Math.sin(a))/SPEED; return t0+(exact?d:Math.round(10*d)/10); }); }
+  /* Read the wave back from the sixteen times alone: the plane t = k + b x + c y that fits them best (least squares).
+     (b, c) points along the direction of travel and one over its length is the speed. The grid is centred, so the two slopes separate. */
+  function readWave(ts){
+    const e=electrodes(); let sxt=0, syt=0, sxx=0, syy=0;
+    for(let i=0;i<e.length;i++){ sxt+=e[i][0]*ts[i]; syt+=e[i][1]*ts[i]; sxx+=e[i][0]*e[i][0]; syy+=e[i][1]*e[i][1]; }
+    const b=sxt/sxx, c=syt/syy;
+    return {dir:Math.atan2(c,b), speed:1/Math.hypot(b,c)};
+  }
+
+  /* the view: forty-four milliseconds of recording, replayed slowly */
+  const T0=-10, T1=34, TC=12, RATE=9, REST=1.1, E=electrodes();   /* RATE: milliseconds of recording shown per second */
+  let W=0, H=0, dpr=1, B={}, dir=35*DEG, shift=0, tm=reduce?TC+1:T0, rest=0, last=0, onScreen=true;
+
+  function size(){
+    dpr=Math.min(2,window.devicePixelRatio||1); W=cv.clientWidth; if(!W) return;
+    const wide=W>=600; H=wide?340:540; cv.style.height=H+'px'; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+    B=wide?{g:[0,0,W*.34,H], t:[W*.34,0,W*.42,H], d:[W*.76,0,W*.24,H], f:12.5}:{g:[0,0,W*.6,236], d:[W*.6,0,W*.4,236], t:[0,236,W,304], f:12};
+  }
+  function label(t,x,y,al,col,wt){ ctx.fillStyle=col||C.soft; ctx.font=(wt||'500')+' '+B.f+'px '+FONT; ctx.textAlign=al||'left'; ctx.textBaseline='alphabetic'; ctx.fillText(t,x,y); }
+
+  function draw(){
+    if(!W) return;
+    const t0=TC-shift, ts=times(dir,t0), got=readWave(ts), first=Math.min.apply(null,ts), nx=Math.cos(dir), ny=Math.sin(dir);
+    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H); ctx.lineJoin='round'; ctx.lineCap='round';
+
+    /* the electrodes on the wall of the heart, and the wave crossing them */
+    let x=B.g[0], y=B.g[1], w=B.g[2], h=B.g[3]; const HALF=1.5*PITCH+3.2, S=Math.min(w-44,h-62), k=S/(2*HALF), gx=x+w/2+6, gy=y+h/2+10;
+    label('Electrodes on the heart wall',x+2,y+16);
+    ctx.save(); ctx.beginPath(); ctx.moveTo(gx-S/2+12,gy-S/2); ctx.arcTo(gx+S/2,gy-S/2,gx+S/2,gy+S/2,12); ctx.arcTo(gx+S/2,gy+S/2,gx-S/2,gy+S/2,12); ctx.arcTo(gx-S/2,gy+S/2,gx-S/2,gy-S/2,12); ctx.arcTo(gx-S/2,gy-S/2,gx+S/2,gy-S/2,12); ctx.closePath(); ctx.fillStyle='#F6F8FA'; ctx.fill(); ctx.strokeStyle=C.rule; ctx.lineWidth=1; ctx.stroke(); ctx.clip();
+    const dist=SPEED*(tm-t0), fx=gx+k*nx*dist, fy=gy-k*ny*dist, far=S*1.6;
+    if(dist>-HALF*1.6&&dist<HALF*1.6){
+      const tail=ctx.createLinearGradient(fx,fy,fx-k*nx*7,fy+k*ny*7); tail.addColorStop(0,'rgba(179,84,30,.26)'); tail.addColorStop(1,'rgba(179,84,30,0)');
+      ctx.fillStyle=tail; ctx.beginPath(); ctx.moveTo(fx-ny*far,fy-nx*far); ctx.lineTo(fx+ny*far,fy+nx*far); ctx.lineTo(fx+ny*far-k*nx*7,fy+nx*far+k*ny*7); ctx.lineTo(fx-ny*far-k*nx*7,fy-nx*far+k*ny*7); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle=C.accent; ctx.lineWidth=2.2; ctx.beginPath(); ctx.moveTo(fx-ny*far,fy-nx*far); ctx.lineTo(fx+ny*far,fy+nx*far); ctx.stroke();
+    }
+    ctx.restore();
+    for(let i=0;i<16;i++){ const ex=gx+k*E[i][0], ey=gy-k*E[i][1], since=tm-ts[i], r=Math.max(3.4,k*.52);
+      if(ts[i]===first){ ctx.strokeStyle=C.accent; ctx.lineWidth=1.4; ctx.beginPath(); ctx.arc(ex,ey,r+4.2,0,TAU); ctx.stroke(); }
+      ctx.beginPath(); ctx.arc(ex,ey,since>=0&&since<7?r*(1.45-.45*since/7):r,0,TAU);
+      ctx.fillStyle=since<0?C.surf:since<7?C.accent:C.blue; ctx.fill(); ctx.strokeStyle=since<0?C.blue:since<7?C.accent:C.blue; ctx.lineWidth=1.5; ctx.stroke(); }
+    for(let r=0;r<4;r++) label('ABCD'[r],gx-S/2-8,gy-k*E[r*4][1]+4,'right');
+    for(let c=0;c<4;c++) label(String(c+1),gx+k*E[c][0],gy+S/2+15,'center');
+
+    /* the sixteen channels: one deflection each, at the moment the wave arrived */
+    x=B.t[0]; y=B.t[1]; w=B.t[2]; h=B.t[3]; const tx0=x+30, tx1=x+w-14, ty0=y+34, ty1=y+h-34, dy=(ty1-ty0)/16.8, X=function(t){ return tx0+(tx1-tx0)*(t-T0)/(T1-T0); }, wms=(tx1-tx0)/(T1-T0);
+    label('The sixteen channels',x+2,y+16);
+    for(let i=0;i<16;i++){ const r=Math.floor(i/4), yy=ty0+(i+r*.6)*dy, xc=X(ts[i]), A=dy*.46, wd=Math.max(1.6,wms*.9);
+      if(i%4===0) label('ABCD'[r],tx0-9,yy+dy*1.5+4,'right');
+      ctx.strokeStyle=C.ink; ctx.lineWidth=1.15; ctx.beginPath();
+      for(let px=tx0;px<=tx1;px+=.5){ const q=(px-xc)/wd, py=yy+(Math.abs(q)<6?A*1.65*q*Math.exp(-q*q/2):0); if(px===tx0) ctx.moveTo(px,py); else ctx.lineTo(px,py); }
+      ctx.stroke();
+      ctx.fillStyle=C.accent; ctx.beginPath(); ctx.arc(xc,yy,ts[i]===first?3:2.2,0,TAU); ctx.fill(); }
+    if(!reduce&&tm>T0&&tm<T1){ ctx.strokeStyle=C.faint; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(X(tm),ty0-10); ctx.lineTo(X(tm),ty1+8); ctx.stroke(); }
+    ctx.strokeStyle=C.soft; ctx.lineWidth=1.3; ctx.beginPath(); ctx.moveTo(tx1-10*wms,ty1+16); ctx.lineTo(tx1,ty1+16); ctx.stroke(); label('10 ms',tx1-10*wms-6,ty1+20,'right');
+
+    /* what the delays say */
+    x=B.d[0]; y=B.d[1]; w=B.d[2]; h=B.d[3]; const R=Math.min(w*.3,h*.2,46), dx=x+w/2, dyc=y+h*.42, ca=Math.cos(got.dir), sa=Math.sin(got.dir), hs=9;
+    label('Read from the delays',x+2,y+16);
+    ctx.strokeStyle=C.rule; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(dx,dyc,R,0,TAU); ctx.stroke();
+    for(let q=0;q<4;q++){ const f=q*TAU/4; ctx.beginPath(); ctx.moveTo(dx+(R-4)*Math.cos(f),dyc+(R-4)*Math.sin(f)); ctx.lineTo(dx+R*Math.cos(f),dyc+R*Math.sin(f)); ctx.stroke(); }
+    const bx=dx+R*.8*ca, by=dyc-R*.8*sa, ax=dx-R*.8*ca, ay=dyc+R*.8*sa, ang=Math.atan2(-sa,ca);
+    ctx.strokeStyle=C.blue; ctx.fillStyle=C.blue; ctx.lineWidth=2.6; ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(bx-Math.cos(ang)*hs*.6,by-Math.sin(ang)*hs*.6); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(bx,by); ctx.lineTo(bx-hs*Math.cos(ang-.45),by-hs*Math.sin(ang-.45)); ctx.lineTo(bx-hs*Math.cos(ang+.45),by-hs*Math.sin(ang+.45)); ctx.closePath(); ctx.fill();
+    const deg=((Math.round(got.dir/DEG)%360)+360)%360;
+    label('direction '+deg+'°',dx,dyc+R+26,'center',C.ink,'600'); label('speed '+got.speed.toFixed(2)+' m/s',dx,dyc+R+26+B.f*1.5,'center');
+  }
+
+  function words(){
+    const got=readWave(times(dir,TC-shift)), deg=((Math.round(got.dir/DEG)%360)+360)%360, t='read from the delays: '+deg+'°';
+    if(dirO) dirO.textContent=t; if(dirS) dirS.setAttribute('aria-valuetext','wave set to '+Math.round(dir/DEG)+' degrees, '+t);
+    const s=shift===0?'as recorded':Math.abs(shift)+' ms '+(shift>0?'later':'earlier'); if(shO) shO.textContent=s; if(shS) shS.setAttribute('aria-valuetext',s);
+  }
+  if(dirS) dirS.addEventListener('input',function(){ dir=parseFloat(dirS.value)*DEG; words(); draw(); });
+  if(shS) shS.addEventListener('input',function(){ shift=parseFloat(shS.value); words(); draw(); });
+
+  function frame(ts){
+    const dt=Math.min(.05,(ts-last)/1000||0); last=ts;
+    if(onScreen){ if(tm<T1) tm=Math.min(T1,tm+dt*RATE); else { rest+=dt; if(rest>REST){ tm=T0; rest=0; } } draw(); }
+    requestAnimationFrame(frame);
+  }
+  if(dirS) dir=parseFloat(dirS.value)*DEG; if(shS) shift=parseFloat(shS.value);
+  size(); words(); draw();
+  if(!reduce) requestAnimationFrame(frame);
+  window.addEventListener('resize',function(){ size(); draw(); });
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(en){ onScreen=en[0].isIntersecting; }).observe(cv); }
+})();
+/* a paper ECG becoming a digital signal: a line sweeps the record, and what it has passed is drawn as samples */
+(function(){
+  var cv=document.getElementById('strip'); if(!cv||!cv.getContext) return;
+  var ctx=cv.getContext('2d'), css=getComputedStyle(document.documentElement);
+  function v(n,d){ var x=css.getPropertyValue(n).trim(); return x||d; }
+  var C={paper:v('--strip-paper','#FFF7F2'), minor:v('--grid-minor','#F5DFD7'), major:v('--grid-major','#E9BEB0'), ink:v('--ink','#12263A'), blue:v('--blue','#2F5597'), rule:v('--rule','#DCE2E8')};
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W=0,H=0,dpr=1,visible=true,start=null;
+  function beat(ph){ function g(c,w,a){ var d=(ph-c)/w; return a*Math.exp(-d*d); } return g(.18,.035,.11)-g(.332,.012,.12)+g(.36,.014,1)-g(.39,.013,.22)+g(.60,.055,.26); }
+  function yAt(x){ var bw=Math.max(150,Math.min(260,W/4.2)), u=x/bw+.12, k=Math.floor(u), a=1+.06*Math.sin(k*2.3); return H*.62-a*beat(u-k)*H*.44; }
+  function size(){ dpr=Math.min(2,window.devicePixelRatio||1); W=cv.clientWidth; H=cv.clientHeight; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); }
+  function draw(s){
+    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+    var xs=Math.round(s*W), x, y;
+    /* right of the line: the paper record */
+    ctx.fillStyle=C.paper; ctx.fillRect(xs,0,W-xs,H); ctx.lineWidth=1;
+    for(x=Math.ceil(xs/8)*8; x<=W; x+=8){ ctx.strokeStyle=(x%40===0)?C.major:C.minor; ctx.beginPath(); ctx.moveTo(x+.5,0); ctx.lineTo(x+.5,H); ctx.stroke(); }
+    for(y=0; y<=H; y+=8){ ctx.strokeStyle=(y%40===0)?C.major:C.minor; ctx.beginPath(); ctx.moveTo(xs,y+.5); ctx.lineTo(W,y+.5); ctx.stroke(); }
+    ctx.strokeStyle=C.ink; ctx.lineWidth=1.8; ctx.lineJoin='round'; ctx.beginPath();
+    for(x=xs; x<=W; x+=1){ y=yAt(x); if(x===xs) ctx.moveTo(x,y); else ctx.lineTo(x,y); }
+    ctx.stroke();
+    /* left of the line: the digital signal */
+    ctx.fillStyle='#FFFFFF'; ctx.fillRect(0,0,xs,H);
+    ctx.strokeStyle=C.rule; ctx.lineWidth=1; ctx.setLineDash([4,6]); ctx.beginPath(); ctx.moveTo(0,Math.round(H*.62)+.5); ctx.lineTo(xs,Math.round(H*.62)+.5); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle='rgba(47,85,151,.35)'; ctx.lineWidth=1.2; ctx.beginPath();
+    for(x=0; x<=xs; x+=1){ y=yAt(x); if(x===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); }
+    ctx.stroke();
+    ctx.fillStyle=C.blue;
+    for(x=4; x<=xs-3; x+=4){ ctx.beginPath(); ctx.arc(x,yAt(x),1.8,0,6.3); ctx.fill(); }
+    ctx.fillRect(xs-1,0,2,H);
+  }
+  function ease(t){ return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2; }
+  function pos(p){ if(p<.80) return .04+.92*ease(p/.80); if(p<.90) return .96; return .96-.92*ease((p-.90)/.10); }
+  function frame(ts){ if(start===null) start=ts; if(visible) draw(pos(((ts-start)/14000)%1)); requestAnimationFrame(frame); }
+  size(); draw(reduce?.55:pos(0));
+  if(!reduce) requestAnimationFrame(frame);
+  window.addEventListener('resize',function(){ size(); if(reduce) draw(.55); });
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(en){ visible=en[0].isIntersecting; }).observe(cv); }
 })();
 /* circles riding on circles: head to tail they draw a path; brought to one centre they turn like planets */
 (function(){
